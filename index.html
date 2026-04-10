@@ -3,172 +3,231 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>PBL — Gerador de Contratos</title>
+<title>PBL — Sistema Comercial</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#F7F5F0;
-  --surface:#FFFFFF;
-  --border:#E2DDD6;
-  --border-strong:#C8C2B8;
-  --text:#1A1714;
-  --text-muted:#7A7268;
-  --text-light:#B0A99F;
-  --accent:#1B4332;
-  --accent-light:#D1FAE5;
-  --accent-mid:#2D6A4F;
-  --danger:#9B1C1C;
-  --danger-light:#FEF2F2;
-  --warn:#92400E;
-  --warn-light:#FFFBEB;
-  --pill-sel-bg:#1B4332;
-  --pill-sel-text:#FFFFFF;
-  --radius:6px;
-  --radius-lg:10px;
+  --bg:#F7F5F0;--surface:#FFFFFF;--border:#E2DDD6;--border-strong:#C8C2B8;
+  --text:#1A1714;--text-muted:#7A7268;--text-light:#B0A99F;
+  --green:#1B4332;--green-light:#D1FAE5;--green-mid:#2D6A4F;
+  --purple:#534AB7;--purple-light:#EEEDFE;
+  --amber:#92400E;--amber-light:#FFFBEB;
+  --danger:#9B1C1C;--danger-light:#FEF2F2;
+  --radius:6px;--radius-lg:10px;
 }
-body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);font-size:14px;line-height:1.6}
-h1{font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:var(--text);letter-spacing:-.3px}
-h2{font-family:'Playfair Display',serif;font-weight:500;font-size:17px;color:var(--text);margin-bottom:1rem}
-.header{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.header-logo{display:flex;align-items:center;gap:12px}
-.logo-mark{width:32px;height:32px;background:var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center}
-.logo-mark span{color:#fff;font-family:'Playfair Display',serif;font-size:16px;font-weight:600}
-.header-sub{font-size:12px;color:var(--text-muted);margin-top:1px}
-.progress-bar{height:2px;background:var(--border);margin-top:0}
-.progress-fill{height:2px;background:var(--accent);width:0%;transition:width .4s ease}
-.layout{display:grid;grid-template-columns:1fr 380px;gap:0;min-height:calc(100vh - 73px)}
-.form-area{padding:32px 40px;overflow-y:auto}
-.preview-area{background:var(--surface);border-left:1px solid var(--border);padding:28px 28px 80px;overflow-y:auto;position:relative}
-.preview-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:16px}
-.preview-doc{font-family:Georgia,serif;font-size:12px;line-height:1.9;color:var(--text);white-space:pre-wrap;min-height:300px}
-.preview-doc .campo-vazio{color:var(--danger);background:var(--danger-light);padding:0 3px;border-radius:2px;font-style:italic;font-family:'DM Sans',sans-serif;font-size:11px}
-.preview-doc .campo-ok{color:var(--accent-mid);font-weight:600}
-.sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:16px}
-.sec-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.sec-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--border-strong)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:30px;height:30px;background:var(--green);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:15px;font-weight:600}
+.logo-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:500}
+.logo-sub{font-size:11px;color:var(--text-muted);margin-top:1px}
+.tabs-bar{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:3px}
+.tab-btn{padding:7px 20px;border-radius:6px;border:none;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--text-muted);background:transparent;transition:all .15s;display:flex;align-items:center;gap:7px;font-weight:400}
+.tab-btn.ativo{background:var(--surface);color:var(--text);font-weight:500;border:0.5px solid var(--border)}
+.tab-dot{width:7px;height:7px;border-radius:50%}
+.progress-bar{height:2px;background:var(--border)}
+.progress-fill{height:2px;transition:width .4s ease}
+.main{padding:24px 32px;max-width:900px;margin:0 auto}
+.panel{display:none}
+.panel.ativo{display:block}
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:14px}
+.sec-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-label::before{content:'';display:inline-block;width:16px;height:1px;background:var(--border-strong)}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:8px}
+.badge-novo{background:var(--purple-light);color:var(--purple)}
+.badge-ok{background:var(--green-light);color:var(--green-mid)}
+.badge-warn{background:var(--amber-light);color:var(--amber)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field.full{grid-column:1/-1}
 label{font-size:11px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
-input,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border .15s}
-input:focus,select:focus{border-color:var(--accent)}
-input::placeholder{color:var(--text-light)}
+input,select,textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input::placeholder,textarea::placeholder{color:var(--text-light)}
+textarea{resize:vertical;min-height:80px}
 .pill-group{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .pill{padding:5px 12px;border-radius:20px;border:1px solid var(--border-strong);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;background:#fff;color:var(--text-muted);transition:all .12s;user-select:none}
-.pill:hover{border-color:var(--accent);color:var(--accent)}
-.pill.ativo{background:var(--accent);color:#fff;border-color:var(--accent)}
-.pill.ativo-suave{background:var(--accent-light);color:var(--accent);border-color:var(--accent-mid)}
-.cedente-block{border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:12px;background:var(--bg)}
-.cedente-titulo{font-size:12px;font-weight:500;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.cedente-badge{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--accent-light);color:var(--accent)}
-.btn-gerar{position:sticky;bottom:0;width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;margin-top:8px;letter-spacing:.3px;transition:background .15s}
-.btn-gerar:hover{background:var(--accent-mid)}
-.btn-gerar:disabled{background:var(--text-light);cursor:not-allowed}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill.ativo{background:var(--green);color:#fff;border-color:var(--green)}
+.pill.ativo-amber{background:var(--amber-light);color:var(--amber);border-color:#D97706}
+.cedente-block{border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;background:var(--bg)}
+.cedente-titulo{font-size:13px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .btn-add{background:transparent;border:1px dashed var(--border-strong);border-radius:var(--radius);padding:8px 16px;font-size:13px;color:var(--text-muted);cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;transition:all .12s;margin-top:4px}
-.btn-add:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
-.tipo-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;cursor:pointer;transition:all .15s;background:#fff}
-.tipo-card:hover{border-color:var(--accent-mid)}
-.tipo-card.ativo{border-color:var(--accent);background:var(--accent-light)}
-.tipo-card.ativo .tipo-card-title{color:var(--accent)}
-.tipo-card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
-.tipo-card-desc{font-size:11px;color:var(--text-muted)}
-.tipos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.btn-add:hover{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.resumo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.metric{background:var(--bg);border-radius:var(--radius);padding:12px;border:1px solid var(--border)}
+.metric-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.metric-value{font-size:18px;font-weight:500;color:var(--text)}
+.metric-value.verde{color:var(--green)}
+.seta-info{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius);font-size:12px;margin-bottom:14px;line-height:1.5}
+.seta-info.verde{background:var(--green-light);color:var(--green-mid)}
+.seta-info.roxo{background:var(--purple-light);color:var(--purple)}
+.btn-main{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s;margin-top:4px}
+.btn-main:hover{background:var(--green-mid)}
+.btn-main:disabled{background:var(--text-light);cursor:not-allowed}
+.btn-sec{width:100%;padding:11px;background:transparent;color:var(--text-muted);border:1px solid var(--border-strong);border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;margin-top:6px}
+.btn-sec:hover{background:var(--bg)}
 .inline-row{display:flex;gap:8px}
-.inline-row input{flex:1}
-.input-small{width:70px!important;flex:none!important}
-.divider{height:1px;background:var(--border);margin:16px 0}
-.tag-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500}
-.tag-integral{background:#D1FAE5;color:#065F46}
-.tag-sucumbencia{background:#FEF3C7;color:#92400E}
-.tag-honorarios{background:#EDE9FE;color:#4C1D95}
-.tag-personalizado{background:#F3F4F6;color:#374151}
-.status-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius);font-size:12px;margin-bottom:16px}
-.status-ok{background:#D1FAE5;color:#065F46}
-.status-warn{background:var(--warn-light);color:var(--warn)}
-@media(max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .preview-area{display:none}
-  .form-area{padding:20px}
-}
+.input-sm{width:60px!important;flex:none!important}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.preview-doc{font-family:Georgia,serif;font-size:12px;line-height:1.9;white-space:pre-wrap;color:var(--text);background:var(--bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border);min-height:200px}
+.campo-vazio{color:#9B1C1C;background:#FEF2F2;padding:0 3px;border-radius:2px;font-style:italic;font-family:'DM Sans',sans-serif;font-size:11px}
+.campo-ok{color:var(--green-mid);font-weight:600}
+.status-bar{font-size:12px;padding:8px 12px;border-radius:var(--radius);margin-bottom:12px}
+.status-ok{background:var(--green-light);color:var(--green-mid)}
+.status-warn{background:var(--amber-light);color:var(--amber)}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.header{padding:12px 16px}.main{padding:16px}}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-logo">
-    <div class="logo-mark"><span>P</span></div>
+  <div class="logo">
+    <div class="logo-mark">P</div>
     <div>
-      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:500">PBL Compra</div>
-      <div class="header-sub">Gerador de contratos de cessão</div>
+      <div class="logo-name">PBL Compra</div>
+      <div class="logo-sub">Sistema comercial</div>
     </div>
   </div>
-  <div id="tipo-badge"></div>
+  <div class="tabs-bar">
+    <button class="tab-btn ativo" id="tab-fechamento" onclick="mudarAba('fechamento')">
+      <span class="tab-dot" style="background:var(--green)"></span>Fechamento
+    </button>
+    <button class="tab-btn" id="tab-contrato" onclick="mudarAba('contrato')">
+      <span class="tab-dot" style="background:var(--purple)"></span>Contrato
+    </button>
+  </div>
 </div>
-<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="background:var(--green);width:0%"></div></div>
 
-<div class="layout">
-<div class="form-area">
+<div class="main">
 
-  <!-- TIPO DE CESSÃO -->
+<!-- ═══════════════════════════════════════════════
+     ABA 1 — FECHAMENTO COMERCIAL
+═══════════════════════════════════════════════ -->
+<div class="panel ativo" id="panel-fechamento">
+
   <div class="sec">
-    <div class="sec-label">Tipo de cessão</div>
-    <div class="tipos-grid">
-      <div class="tipo-card" onclick="setTipo('sucumbencia',this)">
-        <div class="tipo-card-title">Só sucumbência</div>
-        <div class="tipo-card-desc">Apenas honorários sucumbenciais — 1 cedente (advogado)</div>
-      </div>
-      <div class="tipo-card" onclick="setTipo('honorarios',this)">
-        <div class="tipo-card-title">Só honorários contratuais</div>
-        <div class="tipo-card-desc">Apenas honorários contratuais — 1 cedente (advogado)</div>
-      </div>
-      <div class="tipo-card" onclick="setTipo('integral',this)">
-        <div class="tipo-card-title">Integralidade</div>
-        <div class="tipo-card-desc">Todos os créditos — 2 cedentes (autor + advogado)</div>
-      </div>
-      <div class="tipo-card" onclick="setTipo('personalizado',this)">
-        <div class="tipo-card-title">Personalizado</div>
-        <div class="tipo-card-desc">Selecione quais créditos entram na cessão</div>
+    <div class="sec-label">Processo e responsável</div>
+    <div class="grid2">
+      <div class="field"><label>Número do processo</label><input type="text" id="f-processo" placeholder="0000000-00.0000.0.00.0000" oninput="syncProcesso();atualizarF()"/></div>
+      <div class="field"><label>Comercial responsável</label><input type="text" id="f-comercial" placeholder="Nome do comercial" oninput="atualizarF()"/></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Analista jurídico (inserção)</label><input type="text" id="f-analista" placeholder="Nome do analista" oninput="atualizarF()"/></div>
+      <div class="field"><label>Data do fechamento</label><input type="date" id="f-data" oninput="atualizarF()"/></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">O que está sendo negociado</div>
+    <div style="margin-bottom:12px">
+      <label style="display:block;margin-bottom:6px">Tipo de cessão</label>
+      <div class="pill-group" id="tipo-group">
+        <span class="pill" onclick="setTipo('sucumbencia',this)">Só sucumbência</span>
+        <span class="pill" onclick="setTipo('honorarios',this)">Só honorários contratuais</span>
+        <span class="pill" onclick="setTipo('integral',this)">Integralidade</span>
+        <span class="pill" onclick="setTipo('personalizado',this)">Personalizado</span>
       </div>
     </div>
-    <div id="creditos-personalizados" style="display:none">
-      <div class="sec-label" style="margin-top:8px">Créditos incluídos na cessão</div>
+    <div id="creditos-custom" style="display:none;margin-bottom:12px">
+      <label style="display:block;margin-bottom:6px">Créditos incluídos</label>
       <div class="pill-group">
         <span class="pill" id="ck-principal" onclick="toggleCredito('principal',this)">Crédito principal</span>
         <span class="pill" id="ck-hon" onclick="toggleCredito('honorarios',this)">Honorários contratuais</span>
         <span class="pill" id="ck-suc" onclick="toggleCredito('sucumbencia',this)">Sucumbência</span>
       </div>
     </div>
+    <div class="field full">
+      <label>Observações da negociação <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--text-light)">(exclusões, condições especiais, o que ficou fora...)</span></label>
+      <textarea id="f-obs" placeholder="Ex: Não fazem parte desta negociação as astreintes do processo. O crédito do segundo autor está excluído." oninput="atualizarF()"></textarea>
+    </div>
   </div>
 
-  <!-- PROCESSO -->
   <div class="sec">
-    <div class="sec-label">Processo</div>
-    <div class="grid2">
-      <div class="field"><label>Número do processo</label><input type="text" id="proc-numero" placeholder="0000000-00.0000.0.00.0000" oninput="atualizar()"/></div>
-      <div class="field"><label>Número do contrato</label><input type="text" id="proc-contrato" placeholder="Ex: 34366" oninput="atualizar()"/></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label>Vara</label><input type="text" id="proc-vara" placeholder="Ex: 22ª Vara Cível" oninput="atualizar()"/></div>
-      <div class="field"><label>Comarca / cidade</label><input type="text" id="proc-comarca" placeholder="Ex: Brasília" oninput="atualizar()"/></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label>Nome do autor</label><input type="text" id="proc-autor" placeholder="Nome completo do autor" oninput="atualizar()"/></div>
-      <div class="field"><label>Nome do réu</label><input type="text" id="proc-reu" placeholder="Nome completo do réu" oninput="atualizar()"/></div>
+    <div class="sec-label">Valores</div>
+    <div class="grid3">
+      <div class="field"><label>Valor da condenação (R$)</label><input type="number" id="f-condenacao" placeholder="0,00" step="0.01" min="0" oninput="calcularDesagio()"/></div>
+      <div class="field"><label>Valor fechado (R$)</label><input type="number" id="f-valor" placeholder="0,00" step="0.01" min="0" oninput="calcularDesagio();syncValor()"/></div>
+      <div class="field"><label>Deságio</label><input type="text" id="f-desagio" placeholder="—" readonly style="background:var(--bg);color:var(--green-mid);font-weight:500"/></div>
     </div>
   </div>
 
-  <!-- CEDENTE(S) -->
+  <div class="sec">
+    <div class="sec-label">Dados bancários <span class="badge badge-warn">condicional</span></div>
+    <div style="margin-bottom:10px">
+      <label style="display:block;margin-bottom:6px">Incluir dados bancários no contrato?</label>
+      <div class="pill-group">
+        <span class="pill" id="banco-sim" onclick="toggleBanco(true,this)">Sim, incluir</span>
+        <span class="pill" id="banco-nao" onclick="toggleBanco(false,this)">Não incluir</span>
+      </div>
+    </div>
+    <div id="bloco-banco" style="display:none">
+      <div class="grid3">
+        <div class="field"><label>Banco</label><input type="text" id="f-banco" placeholder="Ex: Bradesco" oninput="atualizarF()"/></div>
+        <div class="field"><label>Agência</label><input type="text" id="f-agencia" placeholder="0000" oninput="atualizarF()"/></div>
+        <div class="field"><label>Conta</label><input type="text" id="f-conta" placeholder="00000-0" oninput="atualizarF()"/></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Tipo de conta</label>
+          <div class="pill-group">
+            <span class="pill" onclick="setPill('f-tipo-conta','Corrente',this)">Corrente</span>
+            <span class="pill" onclick="setPill('f-tipo-conta','Poupança',this)">Poupança</span>
+          </div>
+          <input type="hidden" id="f-tipo-conta" value=""/>
+        </div>
+        <div class="field"><label>CPF/CNPJ do titular</label><input type="text" id="f-banco-cpf" placeholder="000.000.000-00" oninput="atualizarF()"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resumo-grid" id="resumo-f" style="display:none">
+    <div class="metric"><div class="metric-label">Valor da condenação</div><div class="metric-value" id="rm-condenacao">—</div></div>
+    <div class="metric"><div class="metric-label">Valor fechado</div><div class="metric-value verde" id="rm-valor">—</div></div>
+    <div class="metric"><div class="metric-label">Deságio</div><div class="metric-value verde" id="rm-desagio">—</div></div>
+  </div>
+
+  <div class="seta-info verde">
+    Ao salvar, os dados migram automaticamente para a aba Contrato — o comercial só completa os dados do cedente.
+  </div>
+  <button class="btn-main" id="btn-salvar-fechamento" onclick="salvarFechamento()">Salvar fechamento e ir para o contrato</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ABA 2 — CONTRATO
+═══════════════════════════════════════════════ -->
+<div class="panel" id="panel-contrato">
+
+  <div id="aviso-contrato" class="seta-info roxo" style="display:none">
+    Dados do fechamento carregados — complete os dados do cedente abaixo para gerar o contrato.
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Processo <span class="badge badge-ok" id="badge-proc" style="display:none">do fechamento</span></div>
+    <div class="grid2">
+      <div class="field"><label>Número do processo</label><input type="text" id="c-processo" placeholder="0000000-00.0000.0.00.0000" oninput="atualizarC()"/></div>
+      <div class="field"><label>Número do contrato</label><input type="text" id="c-contrato" placeholder="Ex: 34366" oninput="atualizarC()"/></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Vara</label><input type="text" id="c-vara" placeholder="Ex: 22ª Vara Cível" oninput="atualizarC()"/></div>
+      <div class="field"><label>Comarca / cidade</label><input type="text" id="c-comarca" placeholder="Ex: Brasília" oninput="atualizarC()"/></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Nome do autor</label><input type="text" id="c-autor" placeholder="Nome completo do autor" oninput="atualizarC()"/></div>
+      <div class="field"><label>Nome do réu</label><input type="text" id="c-reu" placeholder="Nome completo do réu" oninput="atualizarC()"/></div>
+    </div>
+  </div>
+
   <div class="sec">
     <div class="sec-label">Cedente(s)</div>
 
     <div class="cedente-block">
-      <div class="cedente-titulo"><span id="c1-label">Cedente 1</span><span class="cedente-badge" id="c1-role-badge">Autor / credor</span></div>
+      <div class="cedente-titulo"><span id="c1-label">Cedente 1</span><span class="badge badge-novo" id="c1-role">Autor / credor</span></div>
       <div class="grid2">
-        <div class="field"><label>Nome completo</label><input type="text" id="c1-nome" placeholder="Nome completo" oninput="atualizar()"/></div>
-        <div class="field">
-          <label>Profissão</label>
+        <div class="field"><label>Nome completo</label><input type="text" id="c1-nome" placeholder="Nome completo" oninput="atualizarC()"/></div>
+        <div class="field"><label>Profissão</label>
           <div class="pill-group" style="margin-bottom:6px">
             <span class="pill" onclick="setPill('c1-prof','Advogado',this)">Advogado</span>
             <span class="pill" onclick="setPill('c1-prof','Advogada',this)">Advogada</span>
@@ -177,20 +236,18 @@ input::placeholder{color:var(--text-light)}
             <span class="pill" onclick="setPill('c1-prof','Empresário',this)">Empresário</span>
             <span class="pill" onclick="setPill('c1-prof','Servidor público',this)">Servidor público</span>
           </div>
-          <input type="text" id="c1-prof" placeholder="Ou digite a profissão" oninput="atualizar()"/>
+          <input type="text" id="c1-prof" placeholder="Ou digite a profissão" oninput="atualizarC()"/>
         </div>
       </div>
       <div class="grid3">
-        <div class="field">
-          <label>Nacionalidade</label>
+        <div class="field"><label>Nacionalidade</label>
           <div class="pill-group" style="margin-bottom:6px">
             <span class="pill" onclick="setPill('c1-nac','Brasileiro',this)">Brasileiro</span>
             <span class="pill" onclick="setPill('c1-nac','Brasileira',this)">Brasileira</span>
           </div>
-          <input type="text" id="c1-nac" placeholder="Nacionalidade" oninput="atualizar()"/>
+          <input type="text" id="c1-nac" placeholder="Nacionalidade" oninput="atualizarC()"/>
         </div>
-        <div class="field">
-          <label>Estado civil</label>
+        <div class="field"><label>Estado civil</label>
           <div class="pill-group" style="margin-bottom:6px">
             <span class="pill" onclick="setPill('c1-ec','Solteiro',this)">Solteiro</span>
             <span class="pill" onclick="setPill('c1-ec','Solteira',this)">Solteira</span>
@@ -201,29 +258,29 @@ input::placeholder{color:var(--text-light)}
             <span class="pill" onclick="setPill('c1-ec','Viúvo',this)">Viúvo</span>
             <span class="pill" onclick="setPill('c1-ec','Viúva',this)">Viúva</span>
           </div>
-          <input type="text" id="c1-ec" placeholder="Estado civil" oninput="atualizar()"/>
+          <input type="text" id="c1-ec" placeholder="Estado civil" oninput="atualizarC()"/>
         </div>
-        <div class="field"><label>Data de nascimento</label><input type="date" id="c1-nasc" oninput="atualizar()"/></div>
+        <div class="field"><label>Nascimento</label><input type="date" id="c1-nasc" oninput="atualizarC()"/></div>
       </div>
       <div class="grid2">
-        <div class="field"><label>CPF</label><input type="text" id="c1-cpf" placeholder="000.000.000-00" oninput="atualizar()"/></div>
-        <div class="field"><label>RG (opcional)</label><input type="text" id="c1-rg" placeholder="0.000.000" oninput="atualizar()"/></div>
+        <div class="field"><label>CPF</label><input type="text" id="c1-cpf" placeholder="000.000.000-00" oninput="atualizarC()"/></div>
+        <div class="field"><label>RG (opcional)</label><input type="text" id="c1-rg" placeholder="0.000.000" oninput="atualizarC()"/></div>
       </div>
-      <div class="field" id="c1-oab-row" style="display:none;margin-bottom:12px">
+      <div class="field" id="c1-oab-row" style="display:none;margin-bottom:10px">
         <label>OAB</label>
         <div class="inline-row">
-          <input type="text" id="c1-oab-uf" placeholder="UF" class="input-small" oninput="atualizar()"/>
-          <input type="text" id="c1-oab-num" placeholder="Número ex: 43.201" oninput="atualizar()"/>
+          <input type="text" id="c1-oab-uf" placeholder="UF" class="input-sm" oninput="atualizarC()"/>
+          <input type="text" id="c1-oab-num" placeholder="Número ex: 43.201" oninput="atualizarC()"/>
         </div>
       </div>
-      <div class="field" style="margin-bottom:10px"><label>Endereço (rua e número)</label><input type="text" id="c1-end" placeholder="Ex: Quadra 9 Conjunto F, nº S/N" oninput="atualizar()"/></div>
+      <div class="field" style="margin-bottom:10px"><label>Endereço (rua e número)</label><input type="text" id="c1-end" placeholder="Ex: Quadra 9 Conjunto F, nº S/N" oninput="atualizarC()"/></div>
       <div class="grid3">
-        <div class="field"><label>Bairro</label><input type="text" id="c1-bairro" placeholder="Bairro" oninput="atualizar()"/></div>
-        <div class="field"><label>Cidade</label><input type="text" id="c1-cidade" placeholder="Cidade" oninput="atualizar()"/></div>
+        <div class="field"><label>Bairro</label><input type="text" id="c1-bairro" placeholder="Bairro" oninput="atualizarC()"/></div>
+        <div class="field"><label>Cidade</label><input type="text" id="c1-cidade" placeholder="Cidade" oninput="atualizarC()"/></div>
         <div class="field"><label>UF / CEP</label>
           <div class="inline-row">
-            <input type="text" id="c1-uf" placeholder="UF" class="input-small" oninput="atualizar()"/>
-            <input type="text" id="c1-cep" placeholder="CEP" oninput="atualizar()"/>
+            <input type="text" id="c1-uf" placeholder="UF" class="input-sm" oninput="atualizarC()"/>
+            <input type="text" id="c1-cep" placeholder="CEP" oninput="atualizarC()"/>
           </div>
         </div>
       </div>
@@ -231,11 +288,10 @@ input::placeholder{color:var(--text-light)}
 
     <div id="bloco-c2" style="display:none">
       <div class="cedente-block">
-        <div class="cedente-titulo"><span>Cedente 2</span><span class="cedente-badge">Advogado / procurador</span></div>
+        <div class="cedente-titulo"><span>Cedente 2</span><span class="badge badge-novo">Advogado / procurador</span></div>
         <div class="grid2">
-          <div class="field"><label>Nome completo</label><input type="text" id="c2-nome" placeholder="Nome completo" oninput="atualizar()"/></div>
-          <div class="field">
-            <label>Estado civil</label>
+          <div class="field"><label>Nome completo</label><input type="text" id="c2-nome" placeholder="Nome completo" oninput="atualizarC()"/></div>
+          <div class="field"><label>Estado civil</label>
             <div class="pill-group" style="margin-bottom:6px">
               <span class="pill" onclick="setPill('c2-ec','Solteiro',this)">Solteiro</span>
               <span class="pill" onclick="setPill('c2-ec','Solteira',this)">Solteira</span>
@@ -244,78 +300,71 @@ input::placeholder{color:var(--text-light)}
               <span class="pill" onclick="setPill('c2-ec','Divorciado',this)">Divorciado</span>
               <span class="pill" onclick="setPill('c2-ec','Divorciada',this)">Divorciada</span>
             </div>
-            <input type="text" id="c2-ec" placeholder="Estado civil" oninput="atualizar()"/>
+            <input type="text" id="c2-ec" placeholder="Estado civil" oninput="atualizarC()"/>
           </div>
         </div>
         <div class="grid2">
-          <div class="field"><label>Nascimento</label><input type="date" id="c2-nasc" oninput="atualizar()"/></div>
-          <div class="field"><label>CPF</label><input type="text" id="c2-cpf" placeholder="000.000.000-00" oninput="atualizar()"/></div>
+          <div class="field"><label>Nascimento</label><input type="date" id="c2-nasc" oninput="atualizarC()"/></div>
+          <div class="field"><label>CPF</label><input type="text" id="c2-cpf" placeholder="000.000.000-00" oninput="atualizarC()"/></div>
         </div>
         <div class="field" style="margin-bottom:10px"><label>OAB</label>
           <div class="inline-row">
-            <input type="text" id="c2-oab-uf" placeholder="UF" class="input-small" oninput="atualizar()"/>
-            <input type="text" id="c2-oab-num" placeholder="Número" oninput="atualizar()"/>
+            <input type="text" id="c2-oab-uf" placeholder="UF" class="input-sm" oninput="atualizarC()"/>
+            <input type="text" id="c2-oab-num" placeholder="Número" oninput="atualizarC()"/>
           </div>
         </div>
-        <div class="field" style="margin-bottom:10px"><label>Endereço</label><input type="text" id="c2-end" placeholder="Endereço completo" oninput="atualizar()"/></div>
+        <div class="field" style="margin-bottom:10px"><label>Endereço</label><input type="text" id="c2-end" placeholder="Endereço completo" oninput="atualizarC()"/></div>
         <div class="grid3">
-          <div class="field"><label>Bairro</label><input type="text" id="c2-bairro" placeholder="Bairro" oninput="atualizar()"/></div>
-          <div class="field"><label>Cidade</label><input type="text" id="c2-cidade" placeholder="Cidade" oninput="atualizar()"/></div>
+          <div class="field"><label>Bairro</label><input type="text" id="c2-bairro" placeholder="Bairro" oninput="atualizarC()"/></div>
+          <div class="field"><label>Cidade</label><input type="text" id="c2-cidade" placeholder="Cidade" oninput="atualizarC()"/></div>
           <div class="field"><label>UF / CEP</label>
             <div class="inline-row">
-              <input type="text" id="c2-uf" placeholder="UF" class="input-small" oninput="atualizar()"/>
-              <input type="text" id="c2-cep" placeholder="CEP" oninput="atualizar()"/>
+              <input type="text" id="c2-uf" placeholder="UF" class="input-sm" oninput="atualizarC()"/>
+              <input type="text" id="c2-cep" placeholder="CEP" oninput="atualizarC()"/>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <button class="btn-add" onclick="toggleC2()" id="btn-c2">+ Adicionar segundo cedente (advogado / procurador)</button>
+    <button class="btn-add" onclick="toggleC2()" id="btn-c2">+ Adicionar segundo cedente</button>
   </div>
 
-  <!-- VALORES -->
   <div class="sec">
-    <div class="sec-label">Valor e pagamento</div>
-    <div class="grid2">
-      <div class="field"><label>Valor fechado (R$)</label><input type="number" id="valor" placeholder="0,00" step="0.01" min="0" oninput="atualizar()"/></div>
-      <div class="field">
-        <label>Forma de pagamento</label>
-        <div class="pill-group" style="margin-bottom:6px">
-          <span class="pill" onclick="setPill('forma-pag','transferência bancária no ato da assinatura',this)">À vista na assinatura</span>
-          <span class="pill" onclick="setPill('forma-pag','transferência bancária em parcelas conforme acordado',this)">Parcelado</span>
-          <span class="pill" onclick="setPill('forma-pag','transferência bancária após recebimento do crédito',this)">Condicional</span>
-        </div>
-        <input type="text" id="forma-pag" placeholder="Ou descreva a forma" oninput="atualizar()"/>
-      </div>
-    </div>
+    <div class="sec-label">Assinatura</div>
     <div class="grid3">
-      <div class="field"><label>Cidade da assinatura</label><input type="text" id="cid-assin" placeholder="Ex: Brasília" oninput="atualizar()"/></div>
-      <div class="field"><label>UF</label><input type="text" id="uf-assin" placeholder="Ex: DF" oninput="atualizar()"/></div>
-      <div class="field"><label>Data da assinatura</label><input type="date" id="data-assin" oninput="atualizar()"/></div>
+      <div class="field"><label>Cidade</label><input type="text" id="c-cid-assin" placeholder="Ex: Brasília" oninput="atualizarC()"/></div>
+      <div class="field"><label>UF</label><input type="text" id="c-uf-assin" placeholder="Ex: DF" oninput="atualizarC()"/></div>
+      <div class="field"><label>Data</label><input type="date" id="c-data-assin" oninput="atualizarC()"/></div>
     </div>
   </div>
 
-  <button class="btn-gerar" id="btn-gerar" onclick="gerarContrato()">Baixar contrato .docx</button>
+  <div class="sec">
+    <div class="sec-label">Prévia do contrato</div>
+    <div id="c-status" class="status-bar status-warn" style="display:none"></div>
+    <div class="preview-doc" id="c-preview">Preencha os campos acima para ver a prévia.</div>
+  </div>
 
+  <button class="btn-main" id="btn-gerar" onclick="gerarContrato()" disabled>Baixar contrato .docx</button>
+  <button class="btn-sec" onclick="mudarAba('fechamento')">Voltar ao fechamento</button>
 </div>
 
-<!-- PRÉVIA -->
-<div class="preview-area">
-  <div class="preview-title">Prévia do contrato</div>
-  <div id="status-campos"></div>
-  <div class="preview-doc" id="preview"></div>
-</div>
 </div>
 
 <script>
 var tipoCessao='';
 var temC2=false;
-var creditosSel={principal:false,honorarios:false,sucumbencia:false};
+var inclBanco=false;
+var creditosCustom={principal:false,honorarios:false,sucumbencia:false};
+var fechamentoSalvo=false;
 
 function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function fmtData(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('pt-BR');}
+function fmtR(n){return'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function campo(val,ph){
+  if(val&&val.trim())return'<span class="campo-ok">'+val+'</span>';
+  return'<span class="campo-vazio">['+ph+']</span>';
+}
 
-function fmtDataBR(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('pt-BR');}
-function fmtValor(n){return'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function valorExtenso(n){
   if(!n||isNaN(n))return'';
   var un=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
@@ -329,40 +378,75 @@ function valorExtenso(n){
   return res;
 }
 
-function setPill(targetId,val,el){
-  document.getElementById(targetId).value=val;
+function mudarAba(aba){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('ativo');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('ativo');});
+  document.getElementById('panel-'+aba).classList.add('ativo');
+  document.getElementById('tab-'+aba).classList.add('ativo');
+  if(aba==='contrato'){atualizarC();}
+}
+
+function setPill(id,val,el){
+  document.getElementById(id).value=val;
   var grp=el.closest('.pill-group');
-  if(grp)grp.querySelectorAll('.pill').forEach(function(p){p.classList.remove('ativo','ativo-suave');});
+  if(grp)grp.querySelectorAll('.pill').forEach(function(p){p.classList.remove('ativo','ativo-amber');});
   el.classList.add('ativo');
-  atualizar();
+  atualizarF();atualizarC();
 }
 
 function setTipo(tipo,el){
   tipoCessao=tipo;
-  document.querySelectorAll('.tipo-card').forEach(function(c){c.classList.remove('ativo');});
+  document.querySelectorAll('#tipo-group .pill').forEach(function(p){p.classList.remove('ativo');});
   el.classList.add('ativo');
-  document.getElementById('creditos-personalizados').style.display=tipo==='personalizado'?'block':'none';
+  document.getElementById('creditos-custom').style.display=tipo==='personalizado'?'block':'none';
   var isAdv=(tipo==='sucumbencia'||tipo==='honorarios');
   document.getElementById('c1-oab-row').style.display=isAdv?'block':'none';
-  document.getElementById('c1-role-badge').textContent=isAdv?'Advogado':'Autor / credor';
-  var badges={sucumbencia:'tag-sucumbencia',honorarios:'tag-honorarios',integral:'tag-integral',personalizado:'tag-personalizado'};
-  var labels={sucumbencia:'Sucumbência',honorarios:'Honorários',integral:'Integralidade',personalizado:'Personalizado'};
-  document.getElementById('tipo-badge').innerHTML='<span class="tag-badge '+badges[tipo]+'">'+labels[tipo]+'</span>';
-  if(tipo==='integral'&&!temC2){toggleC2();}
-  atualizar();
+  document.getElementById('c1-role').textContent=isAdv?'Advogado':'Autor / credor';
+  document.getElementById('c1-label').textContent=isAdv?'Cedente — Advogado':'Cedente 1 — Autor / credor';
+  if(tipo==='integral'&&!temC2)toggleC2();
+  atualizarF();atualizarC();
 }
 
 function toggleCredito(id,el){
-  creditosSel[id]=!creditosSel[id];
-  el.classList.toggle('ativo',creditosSel[id]);
-  atualizar();
+  creditosCustom[id]=!creditosCustom[id];
+  el.classList.toggle('ativo',creditosCustom[id]);
+  atualizarF();
+}
+
+function toggleBanco(sim,el){
+  inclBanco=sim;
+  document.getElementById('bloco-banco').style.display=sim?'block':'none';
+  document.querySelectorAll('#banco-sim,#banco-nao').forEach(function(p){p.classList.remove('ativo-amber','ativo');});
+  el.classList.add(sim?'ativo-amber':'ativo');
+  atualizarF();
 }
 
 function toggleC2(){
   temC2=!temC2;
   document.getElementById('bloco-c2').style.display=temC2?'block':'none';
-  document.getElementById('btn-c2').textContent=temC2?'- Remover segundo cedente':'+ Adicionar segundo cedente (advogado / procurador)';
-  atualizar();
+  document.getElementById('btn-c2').textContent=temC2?'- Remover segundo cedente':'+ Adicionar segundo cedente';
+  atualizarC();
+}
+
+function syncProcesso(){document.getElementById('c-processo').value=v('f-processo');}
+function syncValor(){/* valor já vai pelo salvarFechamento */}
+
+function calcularDesagio(){
+  var cond=parseFloat(v('f-condenacao'))||0;
+  var fech=parseFloat(v('f-valor'))||0;
+  var desEl=document.getElementById('f-desagio');
+  if(cond>0&&fech>0){
+    var d=((cond-fech)/cond*100);
+    desEl.value=d.toFixed(1)+'%';
+    document.getElementById('rm-condenacao').textContent=fmtR(cond);
+    document.getElementById('rm-valor').textContent=fmtR(fech);
+    document.getElementById('rm-desagio').textContent=d.toFixed(1)+'%';
+    document.getElementById('resumo-f').style.display='grid';
+  } else {
+    desEl.value='';
+    document.getElementById('resumo-f').style.display='none';
+  }
+  atualizarF();
 }
 
 function getObjeto(){
@@ -370,130 +454,139 @@ function getObjeto(){
   if(tipoCessao==='honorarios')return{desc:'dos honorários contratuais',curto:'honorários contratuais',englobados:'o montante dos honorários contratuais',paragrafo:''};
   if(tipoCessao==='integral')return{desc:'dos direitos creditórios disponíveis',curto:'direitos creditórios disponíveis',englobados:'o montante de valores principais, honorários contratuais e honorários sucumbenciais',paragrafo:'Parágrafo único: São objetos da presente cessão o crédito principal, os honorários contratuais e os honorários sucumbenciais.'};
   var mapa={principal:'o crédito principal',honorarios:'os honorários contratuais',sucumbencia:'os honorários sucumbenciais'};
-  var lista=Object.keys(creditosSel).filter(function(k){return creditosSel[k];}).map(function(k){return mapa[k];});
-  var txt=lista.length>1?lista.slice(0,-1).join(', ')+' e '+lista[lista.length-1]:(lista[0]||'[selecione os créditos]');
+  var lista=Object.keys(creditosCustom).filter(function(k){return creditosCustom[k];}).map(function(k){return mapa[k];});
+  var txt=lista.length>1?lista.slice(0,-1).join(', ')+' e '+lista[lista.length-1]:(lista[0]||'[selecione]');
   return{desc:'dos direitos creditórios disponíveis',curto:'direitos creditórios disponíveis',englobados:txt,paragrafo:lista.length>1?'Parágrafo único: São objetos da presente cessão '+txt+'.':''};
 }
 
-function c(val,placeholder){
-  if(val&&val.trim())return'<span class="campo-ok">'+val+'</span>';
-  return'<span class="campo-vazio">['+placeholder+']</span>';
+function atualizarF(){
+  var campos=[v('f-processo'),v('f-comercial'),tipoCessao,v('f-valor')];
+  var ok=campos.filter(function(x){return x;}).length;
+  document.getElementById('progress').style.width=(ok/campos.length*50)+'%';
 }
 
-function atualizar(){
-  var c1nome=v('c1-nome'),c1prof=v('c1-prof'),c1nac=v('c1-nac'),c1ec=v('c1-ec');
-  var c1nasc=fmtDataBR(v('c1-nasc')),c1cpf=v('c1-cpf'),c1rg=v('c1-rg');
-  var c1oabUf=v('c1-oab-uf'),c1oabNum=v('c1-oab-num');
-  var c1end=v('c1-end'),c1bairro=v('c1-bairro'),c1cidade=v('c1-cidade'),c1uf=v('c1-uf'),c1cep=v('c1-cep');
-  var procNum=v('proc-numero'),procCont=v('proc-contrato'),procVara=v('proc-vara'),procComarca=v('proc-comarca');
-  var procAutor=v('proc-autor'),procReu=v('proc-reu');
-  var valor=v('valor'),formaPag=v('forma-pag'),cidAssin=v('cid-assin'),ufAssin=v('uf-assin');
-  var dataAssin=fmtDataBR(v('data-assin'));
+function salvarFechamento(){
+  if(!tipoCessao){alert('Selecione o tipo de cessão.');return;}
+  if(!v('f-processo')){alert('Preencha o número do processo.');return;}
+  if(!v('f-valor')){alert('Preencha o valor fechado.');return;}
+  document.getElementById('c-processo').value=v('f-processo');
+  document.getElementById('aviso-contrato').style.display='flex';
+  document.getElementById('badge-proc').style.display='inline-block';
+  fechamentoSalvo=true;
+  mudarAba('contrato');
+}
+
+function atualizarC(){
   var isAdv=(tipoCessao==='sucumbencia'||tipoCessao==='honorarios');
   var plural=temC2;
   var obj=getObjeto();
-  var valorFmt=valor?fmtValor(parseFloat(valor)):'';
-  var valorExt=valor?valorExtenso(parseFloat(valor)):'';
+  var c1nome=v('c1-nome'),c1prof=v('c1-prof'),c1nac=v('c1-nac'),c1ec=v('c1-ec');
+  var c1nasc=fmtData(v('c1-nasc')),c1cpf=v('c1-cpf');
+  var c1oabUf=v('c1-oab-uf'),c1oabNum=v('c1-oab-num');
+  var c1end=v('c1-end'),c1bairro=v('c1-bairro'),c1cidade=v('c1-cidade'),c1uf=v('c1-uf'),c1cep=v('c1-cep');
+  var proc=v('c-processo'),contrato=v('c-contrato'),vara=v('c-vara'),comarca=v('c-comarca');
+  var autor=v('c-autor'),reu=v('c-reu');
+  var valor=parseFloat(v('f-valor'))||0;
+  var valorFmt=valor>0?fmtR(valor):'';
+  var valorExt=valor>0?valorExtenso(valor):'';
+  var cidAssin=v('c-cid-assin'),ufAssin=v('c-uf-assin');
+  var dataAssin=fmtData(v('c-data-assin'));
 
   var lines=[];
   lines.push('CONTRATO DE CESSÃO DE CRÉDITO DE AÇÃO JUDICIAL');
-  lines.push('Nº '+c(procCont,'número do contrato'));
+  lines.push('Nº '+campo(contrato,'número do contrato'));
   lines.push('');
-  lines.push('CEDENTE: '+c(c1nome,'nome do cedente'));
-  lines.push('Profissão: '+c(c1prof,'profissão')+'   Nacionalidade: '+c(c1nac,'nacionalidade')+'   Estado Civil: '+c(c1ec,'estado civil')+'   Nascimento: '+c(c1nasc,'nascimento'));
-  if(isAdv)lines.push('OAB/'+c(c1oabUf,'UF')+': '+c(c1oabNum,'número')+'   CPF: '+c(c1cpf,'CPF'));
-  else lines.push((c1rg?'RG: '+c1rg+'   ':'')+'CPF: '+c(c1cpf,'CPF'));
-  lines.push('Residente: '+c(c1end,'endereço'));
-  lines.push('Bairro: '+c(c1bairro,'bairro')+'   Cidade: '+c(c1cidade,'cidade')+'   UF: '+c(c1uf,'UF')+'   CEP: '+c(c1cep,'CEP'));
+  lines.push('CEDENTE: '+campo(c1nome,'nome do cedente'));
+  lines.push('Profissão: '+campo(c1prof,'profissão')+'   Nacionalidade: '+campo(c1nac,'nacionalidade')+'   Estado Civil: '+campo(c1ec,'estado civil')+'   Nascimento: '+campo(c1nasc,'nascimento'));
+  if(isAdv)lines.push('OAB/'+campo(c1oabUf,'UF')+': '+campo(c1oabNum,'número')+'   CPF: '+campo(c1cpf,'CPF'));
+  else lines.push('CPF: '+campo(c1cpf,'CPF'));
+  lines.push('Residente: '+campo(c1end,'endereço'));
+  lines.push('Bairro: '+campo(c1bairro,'bairro')+'   Cidade: '+campo(c1cidade,'cidade')+'   UF: '+campo(c1uf,'UF')+'   CEP: '+campo(c1cep,'CEP'));
   lines.push('');
   if(plural){
-    lines.push('CEDENTE: '+c(v('c2-nome'),'nome do segundo cedente'));
-    lines.push('Profissão: Advogado   Nacionalidade: Brasileiro   Estado Civil: '+c(v('c2-ec'),'estado civil')+'   Nascimento: '+c(fmtDataBR(v('c2-nasc')),'nascimento'));
-    lines.push('OAB/'+c(v('c2-oab-uf'),'UF')+': '+c(v('c2-oab-num'),'número')+'   CPF: '+c(v('c2-cpf'),'CPF'));
-    lines.push('Residente: '+c(v('c2-end'),'endereço'));
-    lines.push('Bairro: '+c(v('c2-bairro'),'bairro')+'   Cidade: '+c(v('c2-cidade'),'cidade')+'   UF: '+c(v('c2-uf'),'UF')+'   CEP: '+c(v('c2-cep'),'CEP'));
+    lines.push('CEDENTE: '+campo(v('c2-nome'),'nome do segundo cedente'));
+    lines.push('Profissão: Advogado   Estado Civil: '+campo(v('c2-ec'),'estado civil')+'   Nascimento: '+campo(fmtData(v('c2-nasc')),'nascimento'));
+    lines.push('OAB/'+campo(v('c2-oab-uf'),'UF')+': '+campo(v('c2-oab-num'),'número')+'   CPF: '+campo(v('c2-cpf'),'CPF'));
+    lines.push('Residente: '+campo(v('c2-end'),'endereço')+'   Bairro: '+campo(v('c2-bairro'),'bairro')+'   Cidade: '+campo(v('c2-cidade'),'cidade'));
     lines.push('');
   }
   lines.push('CESSIONÁRIA: PBL - COMPRA DE CRÉDITOS JUDICIAIS LTDA, CNPJ 27.192.535/0001-68, Florianópolis/SC, representada por PIERCARLO BLANDO.');
   lines.push('');
-  lines.push('Cláusula 1ª: ...transferência total à CESSIONÁRIA '+obj.desc+' de que '+(plural?'são titulares os CEDENTES':'é titular o CEDENTE')+', vinculados ao Processo nº '+c(procNum,'número do processo')+', em tramitação na '+c(procVara,'vara')+' da Comarca de '+c(procComarca,'comarca')+', tendo '+c(procAutor,'autor')+' como autor e '+c(procReu,'réu')+' como Réu.');
+  lines.push('Cláusula 1ª: ...transferência total à CESSIONÁRIA '+obj.desc+' de que '+(plural?'são titulares os CEDENTES':'é titular o CEDENTE')+', vinculados ao Processo nº '+campo(proc,'processo')+', em tramitação na '+campo(vara,'vara')+' da Comarca de '+campo(comarca,'comarca')+', tendo '+campo(autor,'autor')+' como autor e '+campo(reu,'réu')+' como Réu.');
   if(obj.paragrafo)lines.push('   '+obj.paragrafo);
+  if(v('f-obs'))lines.push('');lines.push('   '+campo(v('f-obs'),'observações da negociação'));
   lines.push('');
-  lines.push('Cláusula 3ª: Valor total de '+c(valorFmt,'valor')+(valorExt?' ('+valorExt+')':'')+', pagos por meio de '+c(formaPag,'forma de pagamento')+'.');
+  lines.push('Cláusula 3ª: Valor total de '+campo(valorFmt,'valor')+(valorExt?' ('+valorExt+')':'')+', pagos por transferência bancária no ato da assinatura.');
   lines.push('   Englobados: '+obj.englobados+'.');
+  if(inclBanco&&v('f-banco')){
+    lines.push('');
+    lines.push('   Dados bancários: Banco '+v('f-banco')+', Ag. '+v('f-agencia')+', Conta '+v('f-conta')+' ('+( v('f-tipo-conta')||'Corrente')+').');
+  }
   lines.push('');
-  lines.push('Cláusulas 4ª a 8ª: [termos padrão de quitação, exclusividade, riscos e foro de Florianópolis/SC]');
+  lines.push('Cláusulas 4ª a 8ª: [quitação, exclusividade, riscos e foro de Florianópolis/SC]');
   lines.push('');
-  lines.push(c(cidAssin,'cidade')+'/'+(ufAssin||c('','UF'))+', '+c(dataAssin,'data')+'.');
-  lines.push('');
-  lines.push(c(c1nome,'CEDENTE 1')+(isAdv&&c1oabUf?' (OAB/'+c1oabUf+' '+c1oabNum+')':''));
-  if(plural)lines.push(c(v('c2-nome'),'CEDENTE 2')+(v('c2-oab-uf')?' (OAB/'+v('c2-oab-uf')+' '+v('c2-oab-num')+')':''));
-  lines.push('Piercarlo Blando — Cessionária');
+  lines.push(campo(cidAssin,'cidade')+'/'+(ufAssin||campo('','UF'))+', '+campo(dataAssin,'data')+'.');
 
-  document.getElementById('preview').innerHTML=lines.join('\n');
+  document.getElementById('c-preview').innerHTML=lines.join('\n');
 
-  var total=[procCont,procNum,procVara,procComarca,procAutor,procReu,c1nome,c1prof,c1nac,c1ec,c1nasc,c1cpf,valorFmt,formaPag,cidAssin,dataAssin];
-  var ok=total.filter(function(x){return x&&x.trim()}).length;
-  var pct=Math.round(ok/total.length*100);
-  document.getElementById('progress').style.width=pct+'%';
-
-  var faltam=total.filter(function(x){return!x||!x.trim()}).length;
-  var statusEl=document.getElementById('status-campos');
-  if(faltam===0){statusEl.innerHTML='<div class="status-bar status-ok">Todos os campos preenchidos — pronto para gerar</div>';}
-  else{statusEl.innerHTML='<div class="status-bar status-warn">'+faltam+' campo'+(faltam>1?'s':'')+' ainda não preenchido'+(faltam>1?'s':'')+'</div>';}
-
-  document.getElementById('btn-gerar').disabled=!tipoCessao||!c1nome||!procNum||!valor;
+  var obrigatorios=[proc,contrato,vara,comarca,autor,reu,c1nome,c1prof,c1nac,c1ec,c1nasc,c1cpf,valorFmt,cidAssin,dataAssin];
+  var faltam=obrigatorios.filter(function(x){return!x||!x.trim();}).length;
+  var statusEl=document.getElementById('c-status');
+  if(faltam===0){
+    statusEl.style.display='block';statusEl.className='status-bar status-ok';
+    statusEl.textContent='Todos os campos preenchidos — pronto para gerar o contrato.';
+  } else if(c1nome||proc){
+    statusEl.style.display='block';statusEl.className='status-bar status-warn';
+    statusEl.textContent=faltam+' campo'+(faltam>1?'s':'')+' ainda não preenchido'+(faltam>1?'s':'')+'.'
+  } else {
+    statusEl.style.display='none';
+  }
+  document.getElementById('btn-gerar').disabled=!(c1nome&&proc&&valorFmt);
+  document.getElementById('progress').style.width=(fechamentoSalvo?50:0)+((obrigatorios.length-faltam)/obrigatorios.length*50)+'%';
 }
 
 function gerarContrato(){
-  var dataAssinStr=v('data-assin');
-  var dataFmt=dataAssinStr?fmtDataBR(dataAssinStr):new Date().toLocaleDateString('pt-BR');
   var dados={
-    nr_contrato:v('proc-contrato'),
+    nr_contrato:v('c-contrato'),
     tipo_cessao:tipoCessao,
-    creditos_personalizados:Object.keys(creditosSel).filter(function(k){return creditosSel[k];}),
-    processo_numero:v('proc-numero'),
-    vara:v('proc-vara'),comarca:v('proc-comarca'),
-    autor_nome:v('proc-autor'),reu_nome:v('proc-reu'),
+    creditos_personalizados:Object.keys(creditosCustom).filter(function(k){return creditosCustom[k];}),
+    processo_numero:v('c-processo'),vara:v('c-vara'),comarca:v('c-comarca'),
+    autor_nome:v('c-autor'),reu_nome:v('c-reu'),
     c1_nome:v('c1-nome'),c1_profissao:v('c1-prof'),c1_nacionalidade:v('c1-nac'),
-    c1_estado_civil:v('c1-ec'),c1_nascimento:fmtDataBR(v('c1-nasc')),
+    c1_estado_civil:v('c1-ec'),c1_nascimento:fmtData(v('c1-nasc')),
     c1_cpf:v('c1-cpf'),c1_rg:v('c1-rg'),
     c1_oab_uf:v('c1-oab-uf'),c1_oab_numero:v('c1-oab-num'),
     c1_endereco:v('c1-end'),c1_bairro:v('c1-bairro'),c1_cidade:v('c1-cidade'),c1_uf:v('c1-uf'),c1_cep:v('c1-cep'),
     tem_segundo_cedente:temC2,
     c2_nome:v('c2-nome'),c2_profissao:'Advogado',c2_nacionalidade:'Brasileiro',
-    c2_estado_civil:v('c2-ec'),c2_nascimento:fmtDataBR(v('c2-nasc')),
+    c2_estado_civil:v('c2-ec'),c2_nascimento:fmtData(v('c2-nasc')),
     c2_cpf:v('c2-cpf'),c2_oab_uf:v('c2-oab-uf'),c2_oab_numero:v('c2-oab-num'),
     c2_endereco:v('c2-end'),c2_bairro:v('c2-bairro'),c2_cidade:v('c2-cidade'),c2_uf:v('c2-uf'),c2_cep:v('c2-cep'),
-    valor_fechado:parseFloat(v('valor'))||0,
-    forma_pagamento:v('forma-pag'),
-    cidade_assinatura:v('cid-assin'),uf_assinatura:v('uf-assin'),
-    data_assinatura:dataFmt,
+    valor_fechado:parseFloat(v('f-valor'))||0,
+    observacoes_negociacao:v('f-obs'),
+    incluir_dados_bancarios:inclBanco,
+    banco:v('f-banco'),agencia:v('f-agencia'),conta:v('f-conta'),
+    tipo_conta:v('f-tipo-conta')||'Corrente',banco_cpf:v('f-banco-cpf'),
+    cidade_assinatura:v('c-cid-assin'),uf_assinatura:v('c-uf-assin'),
+    data_assinatura:fmtData(v('c-data-assin'))||new Date().toLocaleDateString('pt-BR'),
   };
   var btn=document.getElementById('btn-gerar');
   btn.textContent='Gerando...';btn.disabled=true;
   fetch('/gerar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
-    .then(function(r){
-      if(!r.ok)throw new Error('Erro no servidor');
-      return r.blob();
-    })
+    .then(function(r){if(!r.ok)throw new Error('Erro');return r.blob();})
     .then(function(blob){
       var url=URL.createObjectURL(blob);
       var a=document.createElement('a');
       a.href=url;
-      a.download='contrato_cessao_'+(dados.nr_contrato||'novo')+'_'+dados.c1_nome.split(' ')[0]+'.docx';
-      a.click();
-      URL.revokeObjectURL(url);
+      a.download='contrato_'+(dados.nr_contrato||'novo')+'_'+dados.c1_nome.split(' ')[0]+'.docx';
+      a.click();URL.revokeObjectURL(url);
       btn.textContent='Baixar contrato .docx';btn.disabled=false;
     })
-    .catch(function(e){
-      alert('Erro ao gerar contrato: '+e.message);
-      btn.textContent='Baixar contrato .docx';btn.disabled=false;
-    });
+    .catch(function(e){alert('Erro ao gerar: '+e.message);btn.textContent='Baixar contrato .docx';btn.disabled=false;});
 }
 
-document.getElementById('data-assin').valueAsDate=new Date();
-atualizar();
+document.getElementById('c-data-assin').valueAsDate=new Date();
+document.getElementById('f-data').valueAsDate=new Date();
 </script>
 </body>
 </html>
